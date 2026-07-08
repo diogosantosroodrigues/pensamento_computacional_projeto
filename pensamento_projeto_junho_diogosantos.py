@@ -1,69 +1,141 @@
 '''
-um bloco de comentario. 
+Projeto Hamburgueria / Açaiteria
 
-projeto hamburgueria 
+PO (Product Owner):
+Como dona do projeto, quero um sistema para controlar pedidos e vendas.
 
-PO (como dona do projrto :quero um sistema para minha vendas na açaiteia,
-para que eu possa contralar pedidos evendas)
+QA:
+Como compradora, quero um sistema rápido e eficiente para pedir meus produtos.
 
-QA (como conpradora: quero um sistema de alto nivel para que eu possa pedir meus
-produtos favoritos de forma rápida e eficiente)
+TECH:
+Como programadora, quero um sistema organizado e de fácil acesso.
 
-TECH (como programadora:quero sistema de um altissimo nivel, para que eu posso
-desenvolver um software claramente e de um bom acesso.)
+DEV:
+Como desenvolvedora, quero implementar novas funcionalidades.
 
-DEV (como programadora: quero um sistema de vendas para meu négocie para qu
- possa implemtar nelhores funcionalidades)
+UX:
+Como designer de experiência do usuário, quero uma interface amigável.
 
-UX (como designer de experiência do usuaria: quero um software de lucros para meu
-comércio,para que eu
-possa criar uma interfac amigavel para as pessoas, garantindo)
-
-IA(como analista de dados: quero um bom sistema de verdas para minha açaiteria,
-para que eu possa coletar e
-analisar as planilhas, ajudando a identificar padroes de consumo e otimizar vendas e marketing)
-
-print ('ola, mundo!')
+IA:
+Como analista de dados, quero coletar informações de vendas para analisar
+padrões de consumo e melhorar o negócio.
 '''
 
-# Isso e um comentario de linha unica
-while true:
-  print  
-print ('\n------------------------------------------------\n')
-print ('Bem-vindo ao sistema de vendas - Hamburgueria!\n')
-print ('1 - cadrastar produto')
-print ('2 - Listar produtos')
-print ('3 - realizar venda')
-print ('0 - sair')
-print ('\n -------------------------------------------------------------\n')
-
-# Isso e um comentario de linha unica
+# Lista para guardar os produtos cadastrados
+produtos = []
 
 
+while True:
+
+    print('\n------------------------------------------------')
+    print('Bem-vindo ao sistema de vendas - Hamburgueria!')
+    print('------------------------------------------------')
+
+    print('1 - Cadastrar produto')
+    print('2 - Listar produtos')
+    print('3 - Realizar venda')
+    print('4 - Sair')
+    print('5 - Carrinho')
+    print('6 - Endereço')
+    print('7 - remover produto')
+    print('8 - atualizar estoque')
+    print('9 - enviado para entrega')
 
 
+     
 
 
-# Isso e um comentario de linha unica
-print ('ola, mundo!')
+     
+    print('------------------------------------------------')
+
+    opcao = input('Digite a opção desejada: ')
 
 
+    # Cadastrar produto
+    if opcao == '1':
 
-opcao = input ('digite a opcao desejada:')
+        print('\nCadastro de produto')
 
-nome_produto = input ('digite o nome do produto:')
-quantidade_estoque = input('digite a quantidade em estoque:')
-preco_produto = float(input('digite o preco do produto:'))
-validade_produto = input('digite a validade do produto:')
-descricao_produto = input ('digite a descricao do produto:')
+        nome_produto = input('Digite o nome do produto: ')
+        quantidade_estoque = int(input('Digite a quantidade em estoque: '))
+        preco_produto = float(input('Digite o preço do produto: '))
+        validade_produto = input('Digite a validade do produto: ')
+        descricao_produto = input('Digite a descrição do produto: ')
 
 
- elif opcao == '2':
-    print  ('listando produtos...' \
-    '')
+        produto = {
+            'nome': nome_produto,
+            'quantidade': quantidade_estoque,
+            'preco': preco_produto,
+            'validade': validade_produto,
+            'descricao': descricao_produto
+        }
 
-print('nenhum produto cadastrado no sistema ainda '
 
-else: 
-  
-  if p1_nome != 
+        produtos.append(produto)
+
+        print('\nProduto cadastrado com sucesso!')
+
+
+    # Listar produtos
+    elif opcao == '2':
+
+        print('\nListando produtos...')
+
+        if len(produtos) == 0:
+            print('Nenhum produto cadastrado no sistema ainda.')
+
+        else:
+            for produto in produtos:
+
+                print('\n-----------------------------')
+                print('Produto:', produto['nome'])
+                print('Quantidade:', produto['quantidade'])
+                print('Preço: R$', produto['preco'])
+                print('Validade:', produto['validade'])
+                print('Descrição:', produto['descricao'])
+
+
+    # Realizar venda
+    elif opcao == '3':
+
+        print('\nRealizando venda...')
+
+        nome_venda = input('Digite o nome do produto vendido: ')
+
+        produto_encontrado = False
+
+
+        for produto in produtos:
+
+            if produto['nome'] == nome_venda:
+
+                produto_encontrado = True
+
+
+                if produto['quantidade'] > 0:
+
+                    produto['quantidade'] -= 1
+
+                    print('Venda realizada com sucesso!')
+
+                else:
+
+                    print('Produto sem estoque.')
+
+
+        if produto_encontrado == False:
+
+            print('Produto não encontrado.')
+
+
+    # Sair do sistema
+    elif opcao == '0':
+
+        print('Sistema encerrado.')
+        break
+
+
+    else:
+
+        print('Opção inválida. Digite novamente.')
